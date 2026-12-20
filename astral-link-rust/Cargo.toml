@@ -1,0 +1,23 @@
+[package]
+name = "astral-link"
+version = "0.2.0"
+edition = "2021"
+description = "JoqniX's independent Windows Discord Rich Presence companion for Artemis"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+tokio = { version = "1", features = ["rt", "net", "time", "io-util", "sync", "macros"] }
+tray-icon = "0.19"
+sysinfo = "0.33"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_Threading", "Win32_Security"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,19 @@
+{
+  "client_id": "1584048915018158144",
+  "details": "Connected through the Astral Link",
+  "default_label": "Remote desktop / application",
+  "large_image": "astral_link",
+  "large_text": "JoqniX • Astral Link",
+  "small_image": "stream_pc",
+  "small_text": "Remote Streaming",
+  "show_elapsed": true,
+  "poll_seconds": 2,
+  "log_directories": [],
+  "process_names": ["artemis.exe", "moonlight.exe", "artemis-qt.exe", "moonlight-qt.exe"],
+  "apps": {
+    "125547773": {
+      "label": "JoqStreamPC-Desktop"
+    }
+  },
+  "buttons": []
+}
