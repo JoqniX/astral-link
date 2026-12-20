@@ -1,0 +1,39 @@
+name: Windows build
+
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update stable Rust
+        run: rustup update stable
+
+      - name: Unit tests
+        run: cargo +stable test
+
+      - name: Build
+        run: cargo +stable build --release
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist
+          Copy-Item target/release/astral-link.exe dist/
+          Copy-Item config.json,install.cmd,uninstall.cmd,README.md dist/
+          Copy-Item assets dist/ -Recurse
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Astral-Link-Windows-x64
+          path: dist/
+          if-no-files-found: error
