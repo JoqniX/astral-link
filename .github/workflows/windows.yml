@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: astral-link-rust
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -35,5 +39,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Astral-Link-Windows-x64
-          path: dist/
+          path: astral-link-rust/dist/
           if-no-files-found: error
